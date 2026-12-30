@@ -1,3 +1,4 @@
+
 # Build React application
 FROM node:24-alpine AS build
 
@@ -11,13 +12,21 @@ COPY . .
 
 RUN npm run build
 
-# Serve production build using Nginx
+# Production Nginx image
 FROM nginx:alpine
 
+# Copy production frontend assets
 COPY --from=build /app/dist /usr/share/nginx/html
 
+# Copy custom Nginx configurations
+COPY nginx/nginx.conf /etc/nginx/nginx.conf
 COPY nginx/default.conf /etc/nginx/conf.d/default.conf
 
-EXPOSE 80
+# Nginx listens on an unprivileged port
+EXPOSE 8080
 
-CMD ["nginx", "-g", "daemon off;"]
+# Run as the existing non-root Nginx account
+USER 101:101
+
+ENTRYPOINT ["nginx"]
+CMD ["-g", "daemon off;"]

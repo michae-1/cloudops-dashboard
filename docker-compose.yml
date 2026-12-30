@@ -1,4 +1,8 @@
 
+
+
+
+
 services:
   db:
     image: postgres:17
@@ -24,6 +28,18 @@ services:
       dockerfile: Dockerfile
     container_name: cloudops-backend
     restart: unless-stopped
+
+    read_only: true
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m,mode=1777
+
     environment:
       NODE_ENV: production
       PORT: 3000
@@ -32,9 +48,11 @@ services:
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
+
     depends_on:
       db:
         condition: service_healthy
+
     healthcheck:
       test:
         - CMD
@@ -51,11 +69,27 @@ services:
       dockerfile: Dockerfile
     container_name: cloudops-frontend
     restart: unless-stopped
+
+    user: "101:101"
+
     ports:
-      - "8080:80"
+      - "8080:8080"
+
+    read_only: true
+
+    security_opt:
+      - no-new-privileges:true
+
+    cap_drop:
+      - ALL
+
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+
     depends_on:
       backend:
         condition: service_healthy
+
 
 volumes:
   postgres_data:

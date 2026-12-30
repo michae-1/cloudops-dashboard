@@ -330,3 +330,272 @@
     grid-template-columns: 1fr;
   }
 }
+/* Resource Inventory */
+
+.inventory-section {
+  margin-top: 42px;
+}
+
+.inventory-heading {
+  flex-wrap: wrap;
+}
+
+.inventory-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.primary-button {
+  padding: 10px 15px;
+  border: 1px solid #2563eb;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.primary-button:hover {
+  background: #1d4ed8;
+}
+
+.primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.resource-form {
+  margin-top: 22px;
+  padding: 24px;
+  background: #111c2d;
+  border: 1px solid #243247;
+  border-radius: 10px;
+}
+
+.resource-form h3 {
+  margin: 0 0 22px;
+  color: #f8fafc;
+  font-size: 16px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.resource-form label,
+.resource-card-actions label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.resource-form input,
+.resource-form select,
+.resource-form textarea,
+.resource-card-actions select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #334155;
+  border-radius: 6px;
+  outline: none;
+  background: #0b1120;
+  color: #e2e8f0;
+  font: inherit;
+  font-size: 12px;
+}
+
+.resource-form input:focus,
+.resource-form select:focus,
+.resource-form textarea:focus,
+.resource-card-actions select:focus {
+  border-color: #3b82f6;
+}
+
+.full-width-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 18px 0;
+  color: #94a3b8;
+  font-size: 12px;
+}
+
+.resource-form textarea {
+  resize: vertical;
+}
+
+.inventory-error {
+  margin: 15px 0;
+  padding: 12px;
+  border: 1px solid #7f1d1d;
+  border-radius: 6px;
+  background: #3d2028;
+  color: #fda4af;
+  font-size: 12px;
+}
+
+.inventory-message,
+.inventory-empty {
+  margin-top: 20px;
+  padding: 30px;
+  text-align: center;
+  border: 1px solid #243247;
+  border-radius: 10px;
+  background: #111c2d;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.inventory-empty h3 {
+  color: #e2e8f0;
+  font-size: 16px;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.resource-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #243247;
+  border-radius: 10px;
+  background: #111c2d;
+}
+
+.resource-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.resource-type {
+  color: #60a5fa;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.resource-card h3 {
+  margin: 8px 0 0;
+  color: #f1f5f9;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.resource-status {
+  padding: 6px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.resource-status.active {
+  background: #12352e;
+  color: #34d399;
+}
+
+.resource-status.inactive {
+  background: #3d2028;
+  color: #fb7185;
+}
+
+.resource-status.maintenance {
+  background: #3b321c;
+  color: #fbbf24;
+}
+
+.resource-status.unknown {
+  background: #263244;
+  color: #cbd5e1;
+}
+
+.resource-details {
+  margin-top: 20px;
+}
+
+.resource-details p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid #263244;
+  font-size: 11px;
+}
+
+.resource-details span {
+  color: #8492a6;
+}
+
+.resource-details strong {
+  color: #e2e8f0;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.resource-description {
+  color: #94a3b8;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 16px 0;
+}
+
+.resource-card-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.resource-card-actions label {
+  flex: 1;
+}
+
+.delete-button {
+  padding: 10px 13px;
+  border: 1px solid #7f1d1d;
+  border-radius: 6px;
+  background: transparent;
+  color: #fb7185;
+  font-size: 11px;
+}
+
+.delete-button:hover {
+  background: #3d2028;
+}
+
+@media (max-width: 900px) {
+  .resource-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inventory-heading {
+    align-items: flex-start;
+  }
+
+  .inventory-actions {
+    width: 100%;
+  }
+
+  .resource-form {
+    padding: 18px;
+  }
+}

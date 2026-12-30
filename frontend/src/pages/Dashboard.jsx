@@ -1,5 +1,9 @@
+
 import StatusCard from '../components/StatusCard';
+import ResourceInventory from '../components/ResourceInventory';
+
 import { useHealth } from '../hooks/useHealth';
+import { useResources } from '../hooks/useResources';
 
 function Dashboard() {
   const {
@@ -8,6 +12,16 @@ function Dashboard() {
     lastChecked,
     checkHealth,
   } = useHealth();
+
+  const {
+    resources,
+    loading,
+    error,
+    refreshResources,
+    createResource,
+    updateResource,
+    deleteResource,
+  } = useResources();
 
   const services = [
     {
@@ -24,9 +38,17 @@ function Dashboard() {
     },
   ];
 
-  const operationalCount = services.filter(
-    (service) => service.status === 'ok'
+  const activeResources = resources.filter(
+    (resource) => resource.status === 'active'
   ).length;
+
+  const resourcesNeedingAttention =
+    resources.length - activeResources;
+
+  function refreshDashboard() {
+    checkHealth();
+    refreshResources();
+  }
 
   return (
     <div className="dashboard">
@@ -75,7 +97,10 @@ function Dashboard() {
       <main className="main-content">
         <header className="topbar">
           <div>
-            <span className="breadcrumb">Workspace / Overview</span>
+            <span className="breadcrumb">
+              Workspace / Overview
+            </span>
+
             <h1>Cloud Operations</h1>
           </div>
 
@@ -86,7 +111,7 @@ function Dashboard() {
 
             <button
               className="refresh-button"
-              onClick={checkHealth}
+              onClick={refreshDashboard}
             >
               ↻ Refresh
             </button>
@@ -111,41 +136,43 @@ function Dashboard() {
         <section className="metrics-grid">
           <div className="metric-card">
             <span className="metric-label">
-              Total Services
+              Managed Resources
             </span>
 
-            <strong className="metric-value">2</strong>
+            <strong className="metric-value">
+              {loading ? '—' : resources.length}
+            </strong>
 
             <span className="metric-description">
-              Monitored services
+              Registered infrastructure resources
             </span>
           </div>
 
           <div className="metric-card">
             <span className="metric-label">
-              Operational Services
+              Active Resources
             </span>
 
             <strong className="metric-value">
-              {operationalCount}
+              {loading ? '—' : activeResources}
             </strong>
 
             <span className="metric-description">
-              Currently operational
+              Resources marked active
             </span>
           </div>
 
           <div className="metric-card">
             <span className="metric-label">
-              Unavailable Services
+              Needs Attention
             </span>
 
             <strong className="metric-value">
-              {services.length - operationalCount}
+              {loading ? '—' : resourcesNeedingAttention}
             </strong>
 
             <span className="metric-description">
-              Services requiring attention
+              Inactive, maintenance or unknown
             </span>
           </div>
         </section>
@@ -174,6 +201,18 @@ function Dashboard() {
             ))}
           </div>
         </section>
+
+        <ResourceInventory
+          resources={resources}
+          loading={loading}
+          error={error}
+          onRefresh={refreshResources}
+          onCreate={createResource}
+          onUpdateStatus={(id, status) =>
+            updateResource(id, { status })
+          }
+          onDelete={deleteResource}
+        />
 
         <footer className="dashboard-footer">
           CloudOps Dashboard · Built with React, Node.js
