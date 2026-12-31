@@ -71,7 +71,8 @@ services:
     cap_drop:
       - ALL
     tmpfs:
-      - /tmp:rw,noexec,nosuid,size=64m,mode=1777
+      - /tmp:rw,noexec,nosuid,size=64m,mode=1777,uid=101,gid=101
+      - /var/cache/nginx/client_temp:rw,noexec,nosuid,size=16m,mode=700,uid=101,gid=101
     depends_on:
       backend:
         condition: service_healthy
