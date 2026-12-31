@@ -1,9 +1,11 @@
-
 import StatusCard from '../components/StatusCard';
 import ResourceInventory from '../components/ResourceInventory';
+import MetricsOverview from '../components/MetricsOverview';
+import ContainerMonitoring from '../components/ContainerMonitoring';
 
 import { useHealth } from '../hooks/useHealth';
 import { useResources } from '../hooks/useResources';
+import { useMetrics } from '../hooks/useMetrics';
 
 function Dashboard() {
   const {
@@ -22,6 +24,14 @@ function Dashboard() {
     updateResource,
     deleteResource,
   } = useResources();
+
+  const {
+    metrics,
+    loading: metricsLoading,
+    error: metricsError,
+    lastUpdated,
+    refreshMetrics,
+  } = useMetrics();
 
   const services = [
     {
@@ -48,6 +58,7 @@ function Dashboard() {
   function refreshDashboard() {
     checkHealth();
     refreshResources();
+    refreshMetrics();
   }
 
   return (
@@ -69,6 +80,11 @@ function Dashboard() {
           <a href="#services" className="nav-link">
             <span>◈</span>
             Services
+          </a>
+
+          <a href="#monitoring" className="nav-link">
+            <span>⌁</span>
+            Monitoring
           </a>
 
           <a href="#infrastructure" className="nav-link">
@@ -176,6 +192,15 @@ function Dashboard() {
             </span>
           </div>
         </section>
+
+        <MetricsOverview
+          metrics={metrics}
+          loading={metricsLoading}
+          error={metricsError}
+          lastUpdated={lastUpdated}
+        />
+
+        <ContainerMonitoring />
 
         <section className="services-section" id="services">
           <div className="section-heading">

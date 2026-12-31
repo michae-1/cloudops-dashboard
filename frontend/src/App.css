@@ -599,3 +599,262 @@
     padding: 18px;
   }
 }
+
+/* Application Monitoring */
+
+.monitoring-section {
+  margin-top: 42px;
+}
+
+.monitoring-refresh {
+  color: #34d399;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.monitoring-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.monitoring-card,
+.system-metrics-card {
+  min-width: 0;
+  padding: 22px;
+  border: 1px solid #243247;
+  border-radius: 10px;
+  background: #111c2d;
+}
+
+.monitoring-value {
+  display: block;
+  margin: 15px 0 8px;
+  color: #f8fafc;
+  font-size: 25px;
+  overflow-wrap: anywhere;
+}
+
+.system-metrics-card {
+  margin-top: 18px;
+}
+
+.system-metrics-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.system-metrics-heading h3 {
+  margin: 0;
+  color: #f1f5f9;
+  font-size: 14px;
+}
+
+.system-metrics-heading p {
+  margin: 7px 0 0;
+  color: #8492a6;
+  font-size: 12px;
+}
+
+.system-metrics-heading strong {
+  color: #60a5fa;
+  font-size: 20px;
+}
+
+.memory-progress-track {
+  height: 9px;
+  margin-top: 22px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #263244;
+}
+
+.memory-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #3b82f6;
+  transition: width 0.4s ease;
+}
+
+.memory-details,
+.monitoring-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #8492a6;
+  font-size: 11px;
+}
+
+.memory-details {
+  margin-top: 13px;
+}
+
+.monitoring-footer {
+  margin-top: 16px;
+}
+
+.monitoring-message,
+.monitoring-error,
+.monitoring-warning {
+  margin-top: 18px;
+  padding: 14px;
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.monitoring-message {
+  background: #111c2d;
+  color: #94a3b8;
+}
+
+.monitoring-error,
+.monitoring-warning {
+  background: #3d2028;
+  color: #fda4af;
+}
+
+@media (max-width: 1100px) {
+  .monitoring-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .monitoring-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .monitoring-footer,
+  .memory-details {
+    flex-direction: column;
+  }
+}
+
+/* Docker container monitoring */
+
+.container-monitoring-section {
+  margin-top: 32px;
+}
+
+.container-monitoring-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.container-monitoring-card {
+  background: #151d2b;
+  border: 1px solid #273449;
+  border-radius: 14px;
+  padding: 20px;
+  min-width: 0;
+}
+
+.container-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #273449;
+}
+
+.container-card-header h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+  color: #f1f5f9;
+  text-transform: capitalize;
+}
+
+.container-card-header > div > span {
+  font-size: 11px;
+  color: #94a3b8;
+  overflow-wrap: anywhere;
+}
+
+.container-state {
+  font-size: 10px;
+  text-transform: uppercase;
+  padding: 5px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.container-state.healthy {
+  background: rgba(34, 197, 94, 0.12);
+  color: #4ade80;
+}
+
+.container-state.unhealthy {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+}
+
+.container-card-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 12px;
+  padding: 20px 0;
+}
+
+.container-card-metrics div {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.container-card-metrics span {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.container-card-metrics strong {
+  color: #f8fafc;
+  font-size: 17px;
+  overflow-wrap: anywhere;
+}
+
+.container-card-footer,
+.container-monitoring-footer {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.container-card-footer {
+  border-top: 1px solid #273449;
+  padding-top: 14px;
+}
+
+.container-monitoring-footer {
+  margin-top: 16px;
+  text-align: right;
+}
+
+.container-monitoring-message {
+  margin-top: 16px;
+  padding: 16px;
+  background: #151d2b;
+  border: 1px solid #273449;
+  border-radius: 10px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+@media (max-width: 1100px) {
+  .container-monitoring-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .container-monitoring-grid {
+    grid-template-columns: 1fr;
+  }
+}

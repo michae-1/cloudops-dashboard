@@ -52,3 +52,7 @@ export async function deleteResource(id) {
     method: 'DELETE',
   });
 }
+
+export function getMetrics() {
+  return request('/metrics');
+}

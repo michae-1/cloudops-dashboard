@@ -31,3 +31,8 @@ coverage/
 
 # Local development backups
 .local-backups/
+runtime/
+
+# Python generated files
+__pycache__/
+*.py[cod]
